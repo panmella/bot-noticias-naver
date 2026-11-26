@@ -105,7 +105,7 @@ def traduzir_titulo(titulo_original):
 
     # Camada 1 e 2: Gemini (principal e reserva)
     if client_gemini:
-        modelos_para_tentar = ["gemini-3.8-flash", "gemini-3.8-flash-lite"]
+        modelos_para_tentar = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
         for modelo in modelos_para_tentar:
             for tentativa in range(2):
                 try:
