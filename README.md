@@ -75,4 +75,4 @@ Bot automatizado desenvolvido em **Python** para monitorar continuamente (em cic
 
 ---
 
-Desenvolvido por **Panmella** @panmella https://github.com/panmella.
+Desenvolvido por **Panmella** @panmella https://github.com/panmella
