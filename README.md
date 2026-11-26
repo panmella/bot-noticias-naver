@@ -33,10 +33,46 @@ Bot automatizado desenvolvido em **Python** para monitorar continuamente (em cic
 
 ## 📂 Estrutura do Projeto
 
-```text
-bot-noticias-naver/
-├── main.py              # Código principal (scraper, filtros, tradutor, banco e servidor HTTP)
-├── requirements.txt     # Dependências do projeto
-├── .env.example         # Modelo de variáveis de ambiente necessárias
-├── .gitignore           # Proteção de arquivos sensíveis (.env, venv/, noticias.db)
-└── README.md            # Documentação do projeto
+* `main.py` — Código principal (scraper, filtros, tradutor em 3 camadas, SQLite e servidor HTTP)
+* `requirements.txt` — Dependências do projeto
+* `.env.example` — Modelo de variáveis de ambiente necessárias
+* `.gitignore` — Proteção de arquivos sensíveis (`.env`, `venv/`, `noticias.db`)
+* `README.md` — Documentação do projeto
+
+---
+
+## 🚀 Como Executar Localmente
+
+1. **Clone o repositório e entre na pasta:**
+   `git clone https://github.com/panmella/bot-noticias-naver.git && cd bot-noticias-naver`
+2. **Crie e ative um ambiente virtual:**
+   * Windows: `python -m venv venv` e depois `.\venv\Scripts\activate`
+   * Linux/macOS: `python3 -m venv venv` e depois `source venv/bin/activate`
+3. **Instale as dependências:**
+   `pip install -r requirements.txt`
+4. **Configure as variáveis de ambiente:**
+   Copie o arquivo `.env.example` para `.env` e preencha com suas credenciais (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` e `GEMINI_API_KEY`).
+5. **Execute o bot:**
+   `python main.py`
+
+---
+
+## ☁️ Deploy 24/7 na Nuvem
+
+* **Build Command:** `pip install -r requirements.txt`
+* **Start Command:** `python main.py`
+* **Variáveis de Ambiente:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` e `GEMINI_API_KEY` configuradas no painel da **Render**.
+* **Keep-Alive:** Monitorado via ping HTTP a cada 5 minutos com **UptimeRobot** para evitar hibernação no plano gratuito.
+
+---
+
+## ⚠️ Cuidados e Limitações
+
+* **Frequência controlada:** O bot consulta o portal a cada **2 minutos**, com pausas entre cada requisição para evitar sobrecarga.
+* **Direitos autorais:** Armazena apenas **título e link** no banco SQLite para controle de duplicatas, sem republicar o conteúdo integral das matérias.
+* **Dependência de estrutura HTML:** Por realizar web scraping na página pública de busca do Naver News, alterações futuras no layout do site podem exigir ajustes nos seletores.
+* **Revisão editorial:** As traduções geradas por IA funcionam como triagem rápida e passam por revisão humana e checagem de contexto antes de qualquer publicação.
+
+---
+
+Desenvolvido por **Panmella** @panmella https://github.com/panmella.
